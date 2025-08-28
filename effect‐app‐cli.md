@@ -61,28 +61,6 @@ pnpm effa unlink
 1. Removes all `file:` resolutions for effect-app packages
 2. Runs `pnpm i` to restore packages from registry
 
-### `effa watch` - API File Monitoring
-
-Monitors API directories for changes and automatically updates configuration files.
-
-```bash
-pnpm effa watch
-```
-
-**What it monitors:**
-- `../api/src/resources`
-- `../api/src/models`
-
-**What it does:**
-- **On any change**: touches `./tsconfig.json`
-- **On file update**: touches `./vite.config.ts` (if exists)
-- **Index monitoring**: also activates index file monitoring
-
-**Wrap option:**
-```bash
-pnpm effa watch --wrap "tsc --build ./tsconfig.all.json --watch"
-```
-
 ### `effa index-multi` - Index Files Monitoring
 
 Monitors controller files and index files for auto-fix with eslint.
