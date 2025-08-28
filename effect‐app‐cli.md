@@ -106,6 +106,36 @@ pnpm effa packagejson-packages
 4. Generates exports for all found packages
 5. Monitors each package for changes
 
+### `effa nuke` - Nuclear Cleanup
+
+Performs deep cleanup by removing all generated files and directories from the workspace.
+
+```bash
+pnpm effa nuke [options]
+```
+
+**Options:**
+- `--dry-run`: Show what would be deleted without actually deleting anything
+- `--store-prune`: Also prune the pnpm store after cleanup
+
+**What it removes:**
+- **Directories**: `node_modules`, `.nuxt`, `dist`, `.output`, `.nitro`, `.cache`, `test-results`, `test-out`, `coverage`
+- **Files**: `*.log`, `*.tsbuildinfo`
+
+**Examples:**
+```bash
+# Preview what would be deleted
+pnpm effa nuke --dry-run
+
+# Standard cleanup
+pnpm effa nuke
+
+# Deep cleanup including pnpm store
+pnpm effa nuke --store-prune
+```
+
+**⚠️ Warning:** This command permanently deletes files and directories. Use `--dry-run` first to preview the cleanup.
+
 ## Wrap Functionality
 
 All monitoring commands support **wrap** functionality to execute child processes alongside the main command. This allows you to execute any long-running process where you want monitoring to continue as long as the wrapped process is active. There are two ways to specify the wrap command:
