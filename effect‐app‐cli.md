@@ -132,6 +132,8 @@ pnpm effa wiki sync
 pnpm effa wiki
 ```
 
+💡 **Run this periodically to keep your local documentation up-to-date**
+
 **What it does:**
 - Runs `git submodule update --init --recursive --remote doc`
 - Pulls the latest changes from the remote submodule repository
