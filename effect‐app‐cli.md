@@ -106,6 +106,48 @@ pnpm effa packagejson-packages
 4. Generates exports for all found packages
 5. Monitors each package for changes
 
+### `effa wiki` - Documentation Wiki Management
+
+Manages the documentation wiki git submodule for updating and synchronizing documentation.
+
+```bash
+pnpm effa wiki [action]
+```
+
+**⚠️ ACHTUNG - Important Git Submodule Behavior:**
+> **Submodule operations will change the commit reference in the main project repository!**
+> When you run `effa wiki sync` or `effa wiki update`, the git submodule reference in your main project may be updated to point to the latest commit in the submodule.
+> **It is the developer's responsibility to commit this new submodule reference** in the main project repository.
+
+**Parameters:**
+- `action`: The wiki action to perform (default: `sync`)
+
+**Available Actions:**
+
+#### `sync` (default)
+Initializes and updates the documentation submodule from remote:
+```bash
+pnpm effa wiki sync
+# or simply
+pnpm effa wiki
+```
+
+**What it does:**
+- Runs `git submodule update --init --recursive --remote doc`
+- Pulls the latest changes from the remote submodule repository
+
+#### `update`
+Interactive workflow to update and commit changes within the submodule:
+```bash
+pnpm effa wiki update
+```
+
+**What it does:**
+1. Pulls latest changes from remote submodule
+2. Prompts for a commit message (default: "update doc")
+3. Stages all changes in the submodule
+4. Commits and pushes changes to the remote submodule repository
+
 ### `effa nuke` - Nuclear Cleanup
 
 Performs deep cleanup by removing all generated files and directories from the workspace.
