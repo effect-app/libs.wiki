@@ -1,4 +1,4 @@
-# Effect-App CLI (effa)
+# Effect-App CLI (`pnpm effa`)
 
 A modern, type-safe CLI for managing Effect-App projects, built with **Effect-TS** for maximum reliability and composability.
 
