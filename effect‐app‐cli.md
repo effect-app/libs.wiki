@@ -33,6 +33,31 @@ You'll get an interactive menu to choose what to update:
 
 The command automatically runs `pnpm i` after updating.
 
+### `effa up` - Update All Packages (Except Effect/Effect-App)
+
+Updates all packages to their latest versions, excluding Effect and Effect-App ecosystem packages.
+
+```bash
+pnpm effa up
+```
+
+**What it excludes:**
+- `effect` - Core Effect package
+- `@effect/*` - All Effect ecosystem packages
+- `@effect-atom/*` - Effect Atom packages
+- `effect-app` - Core Effect-App package
+- `@effect-app/*` - All Effect-App packages
+- Plus any packages listed in `.ncurc.json` reject configuration
+
+**What it does:**
+1. Reads existing `.ncurc.json` to preserve configured reject patterns
+2. Combines them with Effect/Effect-App package exclusions
+3. Runs `ncu -u` with all reject patterns at workspace root
+4. Runs `ncu -u` recursively in all workspace packages
+5. Automatically runs `pnpm i` after updating
+
+This command is perfect when you want to keep your Effect and Effect-App packages at specific versions while updating everything else (dependencies like lodash, axios, testing libraries, etc.).
+
 ### `effa link` - Link Local Packages
 
 Links local effect-app packages using file resolutions.
