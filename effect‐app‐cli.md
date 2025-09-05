@@ -148,6 +148,26 @@ pnpm effa wiki update
 3. Stages all changes in the submodule
 4. Commits and pushes changes to the remote submodule repository
 
+#### `init-wiki`
+**⚠️ PROJECT MAINTAINER ONLY - ONE-TIME SETUP COMMAND**
+
+Sets up the wiki submodule for the project (should only be run once in the project's entire history):
+```bash
+pnpm effa wiki init-wiki
+```
+
+**What it does:**
+1. Extracts project name from git remote URL (or prompts for manual input)
+1. Creates `.gitmodules` configuration file
+1. Adds the wiki submodule (`../{project-name}.wiki.git`) to the repository
+1. Commits the submodule configuration to the main repository
+
+**⚠️ CRITICAL WARNING:** This is NOT the command for local submodule initialization! This command:
+- Should only be run ONCE by a project maintainer during initial project setup
+- Modifies the main repository by adding submodule configuration
+- Is NOT needed for normal development workflow
+
+
 ### `effa nuke` - Nuclear Cleanup
 
 Performs deep cleanup by removing all generated files and directories from the workspace.
