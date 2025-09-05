@@ -125,7 +125,7 @@ pnpm effa wiki [action]
 **Available Actions:**
 
 #### `sync` (default)
-Initializes and updates the documentation submodule from remote:
+Updates or initializes the documentation submodule from remote:
 ```bash
 pnpm effa wiki sync
 # or simply
